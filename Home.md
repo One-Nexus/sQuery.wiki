@@ -8,12 +8,12 @@
 
 * [Overview](#overview)
 * [Installation & Setup](#TODO)
-* [Synergy()](#synergy-query)
+* [sQuery()](#synergy-query)
 * [API](#api)
 
 ## Overview
 
-The `Synergy()` function and its methods are used for interacting with DOM elements that follow the [Synergy naming convention](#TODO).
+The `sQuery()` function and its methods are used for interacting with DOM elements that follow the [Synergy naming convention](#TODO).
 
 > [Learn how to integrate with React Synergy modules](#TODO)
 
@@ -21,10 +21,10 @@ The `Synergy()` function and its methods are used for interacting with DOM eleme
 
 @TODO
 
-## Synergy()
+## sQuery()
 
 ```jsx
-Synergy(query, callback, defaults, custom, parser);
+sQuery(query, callback, defaults, custom, parser);
 ```
 
 <table class="table">
@@ -66,7 +66,7 @@ Synergy(query, callback, defaults, custom, parser);
 
 ### Query
 
-This parameter should be used to determine which HTML Element(s) from the DOM you are interested in. Throughout the Synergy Wiki, what you enter as the value for this parameter will be referred to as a _Synergy Selector_.
+This parameter should be used to determine which HTML Element(s) from the DOM you are interested in. Throughout the Wiki, what you enter as the value for this parameter will be referred to as a _Synergy Selector_.
 
 A Synergy Selector can be one of the following:
 
@@ -86,21 +86,21 @@ A Synergy Selector can be one of the following:
 The below queries would all return the above HTML Element ([learn more about the `query` method](#TODO)):
 
 ```jsx
-Synergy('foo').query;
-Synergy('.foo').query;
-Synergy(document.getElementById('bar')).query;
-Synergy(document.querySelectorAll('.foo')).query;
-Synergy(['foo']).query;
-Synergy({name: 'foo'}).query;
+sQuery('foo').query;
+sQuery('.foo').query;
+sQuery(document.getElementById('bar')).query;
+sQuery(document.querySelectorAll('.foo')).query;
+sQuery(['foo']).query;
+sQuery({name: 'foo'}).query;
 ```
 
 ###### Overriding Module Name
 
-In the above example, the module name is `foo`. This means that `foo` will be used as the namespace for Synergy operations:
+In the above example, the module name is `foo`. This means that `foo` will be used as the namespace for sQuery operations:
 
 ```jsx
-Synergy('foo', function(element) {
-    Synergy(element).addModifier('buzz');
+sQuery('foo', function(element) {
+    sQuery(element).addModifier('buzz');
 });
 ```
 
@@ -123,8 +123,8 @@ If you wanted to achieve the following result:
 * choose a new module name by passing it as the second value in the array
 
 ```jsx
-Synergy(['foo', 'fizz'], function(element) {
-    Synergy(element).addModifier('buzz');
+sQuery(['foo', 'fizz'], function(element) {
+    sQuery(element).addModifier('buzz');
 });
 ```
 
@@ -175,7 +175,7 @@ var defaults = {
     someProperty: false;
 }
 
-Synergy(document.getElementById('myModule'), function(element, options) {
+sQuery(document.getElementById('myModule'), function(element, options) {
     if (options.someProperty) {
         element.style.color = red;
     }
@@ -199,7 +199,7 @@ var defaults = {
 }
 
 function myModule(custom) {
-    Synergy('myModule', function(element, options) {
+    sQuery('myModule', function(element, options) {
         if (options.someProperty) {
             element.style.color = red;
         }
@@ -224,7 +224,7 @@ var defaults = {
 }
 
 function myModule(custom) {
-    Synergy('myModule', function(element, options) {
+    sQuery('myModule', function(element, options) {
         if (options.someProperty) {
             element.style.color = red;
         }
@@ -262,7 +262,7 @@ var options = {
     fizz: 'buzz';
 }
 
-Synergy('myModule', function(element, options) {
+sQuery('myModule', function(element, options) {
     console.log(options.fizz); // 'BUZZ'
 }, options, someOtherConfigObject, parser); 
 ```
