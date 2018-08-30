@@ -1,3 +1,6 @@
+[![Build Status](https://travis-ci.com/One-Nexus/sQurty.png?branch=master)](https://travis-ci.com/One-Nexus/sQuery)
+[![codecov](https://codecov.io/gh/One-Nexus/sQuery/branch/master/graph/badge.svg)](https://codecov.io/gh/One-Nexus/sQuery)
+
 <img height="56px" src="http://www.onenexus.io/synergy/github-javascript-logo.png" />
 
 * [Overview](#overview)
