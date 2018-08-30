@@ -49,7 +49,7 @@ sQuery(query, callback, defaults, custom, parser);
         <tr>
             <td><a href="#defaults"><code>[defaults]</code></a></td>
             <td><code>Object</code></td>
-            <td>Default confguration (will be merged with <code>custom</code> and passed to <code>callback</code>)</td>
+            <td>Default configuration (will be merged with <code>custom</code> and passed to <code>callback</code>)</td>
         </tr>
         <tr>
             <td><a href="#custom"><code>[custom]</code></a></td>
