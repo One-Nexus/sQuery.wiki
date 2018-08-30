@@ -1,7 +1,8 @@
+[![Inline docs](http://inch-ci.org/github/One-Nexus/sQuery.svg?branch=master)](http://inch-ci.org/github/One-Nexus/sQuery)
 [![Build Status](https://travis-ci.com/One-Nexus/sQuery.svg?branch=master)](https://travis-ci.com/One-Nexus/sQuery)
 [![codecov](https://codecov.io/gh/One-Nexus/sQuery/branch/master/graph/badge.svg)](https://codecov.io/gh/One-Nexus/sQuery)
 
-<img height="56px" src="http://www.onenexus.io/synergy/github-javascript-logo.png" />
+<img height="56px" src="http://www.onenexus.io/squery/images/squery-logo.png" />
 
 * [Overview](#overview)
 * [Installation & Setup](#TODO)
