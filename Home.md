@@ -4,7 +4,7 @@
 
 > Interact with DOM elements that follow the Synergy naming convention
 
-<img height="56px" src="http://www.onenexus.io/squery/images/squery-logo.png" />
+<img height="56px" src="http://www.onenexus.io/squery/images/squery-logo.png?v=2" />
 
 * [Overview](#overview)
 * [Installation & Setup](#TODO)
