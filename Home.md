@@ -152,7 +152,7 @@ when using the `BEM` preset with this method would become:
 document.getElementById('fizz').getElement('buzz');
 ```
 
-> Doing this is dangerous because `Element` already exists in web APIs, meaning properties that would now be things like [`parentElement`](https://developer.mozilla.org/en-US/docs/Web/API/Node/parentElement) won't be added by sQuery; you should instead manually re-assign each sQuery method under your new name
+> Doing this is dangerous because `Element` already exists in web APIs, meaning properties that would now be things like [`parentElement`](https://developer.mozilla.org/en-US/docs/Web/API/Node/parentElement) won't be added by sQuery
 
 ## sQuery()
 
