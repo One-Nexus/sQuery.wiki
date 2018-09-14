@@ -19,7 +19,140 @@ The `sQuery()` function and its methods are used for interacting with DOM elemen
 
 ## Installation & Setup
 
-@TODO
+```
+npm install --save @onenexus/squery
+```
+
+```jsx
+import 'sQuery' from '@onenexus/squery';
+
+sQuery.init();
+```
+
+### Init
+
+The One-Nexus tools which work with DOM elements that follow the Synergy naming convention all attempt to share the same configuration by looking for a `window.Synergy` object. This object and the configuration values can be set manually, or by calling the `sQuery.init()` method (if you use other One-Nexus tools, this object may already exist).
+
+```
+sQuery.init(options)
+```
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Param</th>
+            <th>Type</th>
+            <th>Default</th>
+            <th>Info</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>options.elementProto</code></td>
+            <td><code>Boolean</code></td>
+            <td><code>true</code></td>
+            <td>Attach sQuery methods to the Element prototype <a href="#init-footnote1"><sup>[1]</sup></a></td>
+        </tr>
+        <tr>
+            <td><code>options.nodeListProto</code></td>
+            <td><code>Boolean</code></td>
+            <td><code>true</code></td>
+            <td>Attach sQuery methods to the NodeList prototype <a href="#init-footnote1"><sup>[1]</sup></a></td>
+        </tr>
+        <tr>
+            <td><code>options.preset</code></td>
+            <td><code>('Synergy'|'BEM')</code></td>
+            <td><code>'Synergy'</code></td>
+            <td>Choose a naming convention preset</td>
+        </tr>
+        <tr>
+            <td><code>options.attachToWindow</code></td>
+            <td><code>Boolean</code></td>
+            <td><code>true</code></td>
+            <td>Attach <code>sQuery</code>, <code>modifierGlue</code> and <code>componentGlue</code> to <code>window.Synergy</code> object (or create it if it doesn't exist)</td>
+        </tr>
+        <tr>
+            <td><a href="#optionsaltermethodname"><code>options.alterMethodName</code></a></td>
+            <td><code>Array</code></td>
+            <td><code>['sQuery']</code></td>
+            <td>Set to alter method names when using a preset different to <code>'Synergy'</code></td>
+        </tr>
+        <tr>
+            <td><code>options.modifierGlue</code></td>
+            <td><code>String</code></td>
+            <td><code>undefined</code></td>
+            <td>Overwrite the `modifierGule` defined by <code>options.preset</code></td>
+        </tr>
+        <tr>
+            <td><code>options.componentGlue</code></td>
+            <td><code>String</code></td>
+            <td><code>undefined</code></td>
+            <td>Overwrite the <code>componentGlue</code> defined by <code>options.preset</code></td>
+        </tr>
+    </tbody>
+</table>
+
+<sup><a name="init-footnote1">[1]</a>: sQuery will only attach a method to the Element/NodeList prototype if it doesn't already exist, which currently using default options is never the case</sup>
+
+###### Example to Work With BEM Syntax
+
+```js
+sQuery.init({ componentGlue: '__', modifierGlue: '--' });
+```
+
+###### Or
+
+```js
+sQuery.init({ preset: 'BEM' });
+```
+
+###### Equivalent To
+
+> Assuming `window.Synergy` did not previously exist
+
+```js
+window.Synergy = { componentGlue: '__', modifierGlue: '--' };
+```
+
+#### options.alterMethodName
+
+Certain method names potentially contain the terms `module` or `component`, so if using a different preset like `BEM`, you would still have to work with method names like `getComponent`, even though you refer to `components` as `elements`. This property can alter the method names to match that of your preset.
+
+##### window.sQuery
+
+> Add `sQuery` to `options.alterMethodName` array (added by default)
+
+The safest way to use method names that follow the naming convention defined by `options.preset` (if set to something other than `Synergy`, e.g. `BEM`) is for you to access the renamed method from the global `sQuery` object, passing the [Synergy selector](#query) as the first parameter, and the rest of the normal method's parameters afterwards.
+
+> This requires `option.attachToWindow` to be `true`
+
+```jsx
+sQuery('#fizz').getComponent('buzz');
+```
+
+when using the `BEM` preset with this method would become:
+
+```jsx
+sQuery.getElement('#fizz', 'buzz');
+```
+
+##### elementProto/nodeListProto
+
+> Add `elementProto` and/or `nodeListProto` to `options.alterMethodName` array
+
+With `elementProto` and/or `nodeListProto` set to `true`, you can alter the method names before they are attached to the respective prototypes, meaning you could now do `getElement` instead of `getComponent`.
+
+```jsx
+document.getElementById('fizz').getComponent('buzz');
+```
+
+when using the `BEM` preset with this method would become:
+
+```jsx
+document.getElementById('fizz').getElement('buzz');
+```
+
+> Doing this is dangerous because `Element` already exists in web APIs, meaning properties that would now be things like [`parentElement`](https://developer.mozilla.org/en-US/docs/Web/API/Node/parentElement) won't be added by sQuery; you should instead manually re-assign each sQuery method under your new name
 
 ## sQuery()
 
