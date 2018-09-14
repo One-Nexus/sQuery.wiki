@@ -81,7 +81,7 @@ sQuery.init(options)
             <td><code>options.modifierGlue</code></td>
             <td><code>String</code></td>
             <td><code>undefined</code></td>
-            <td>Overwrite the `modifierGule` defined by <code>options.preset</code></td>
+            <td>Overwrite the <code>modifierGule</code> defined by <code>options.preset</code></td>
         </tr>
         <tr>
             <td><code>options.componentGlue</code></td>
