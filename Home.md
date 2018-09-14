@@ -69,7 +69,7 @@ sQuery.init(options)
             <td><code>options.attachToWindow</code></td>
             <td><code>Boolean</code></td>
             <td><code>true</code></td>
-            <td>Attach <code>sQuery</code> to <code>window</code>, <code>modifierGlue</code> and <code>componentGlue</code> to <code>window.Synergy</code> object (or create it if it doesn't exist)</td>
+            <td>Attach <code>sQuery</code> to <code>window</code> and <code>modifierGlue</code> and <code>componentGlue</code> to <code>window.Synergy</code> object (or create it if it doesn't exist)</td>
         </tr>
         <tr>
             <td><a href="#optionsaltermethodname"><code>options.alterMethodName</code></a></td>
