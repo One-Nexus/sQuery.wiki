@@ -45,6 +45,9 @@ npm install --save @onenexus/squery
 
 ```jsx
 import 'sQuery' from '@onenexus/squery';
+
+// Optionally attach sQuery methods to Element + NodeList prototypes
+sQuery.init(); 
 ```
 
 > See the [`sQuery.init()`](#init-method) method for advanced setup
@@ -302,7 +305,7 @@ sQuery('myModule', function(element, options) {
 
 ### Init Method
 
-The One-Nexus tools which work with DOM elements that follow the Synergy naming convention all attempt to share the same configuration by looking for a `window.Synergy` object. This object and the configuration values can be set manually, or by calling the `sQuery.init()` method (if you use other One-Nexus tools, this object may already exist).
+The One-Nexus tools that work with DOM elements that follow the Synergy naming convention all attempt to share the same configuration by looking for a `window.Synergy` object. This object and the configuration values can be set manually, or by calling the `sQuery.init()` method (if you use other One-Nexus tools, this object may already exist).
 
 ```
 sQuery.init(options)
@@ -340,7 +343,7 @@ sQuery.init(options)
             <td><code>options.attachToWindow</code></td>
             <td><code>Boolean</code></td>
             <td><code>true</code></td>
-            <td>Attach <code>sQuery</code> to <code>window</code> object, and <code>modifierGlue</code> and <code>componentGlue</code> to <code>window.Synergy</code> object (or create it if it doesn't exist)</td>
+            <td>Attach <code>sQuery</code> to <code>window</code> object, and update/create <code>window.Synergy</code> object</td>
         </tr>
         <tr>
             <td><a href="#optionsaltermethodname"><code>options.alterMethodName</code></a></td>
@@ -363,7 +366,7 @@ sQuery.init(options)
     </tbody>
 </table>
 
-<sup><a name="init-footnote1">[1]</a>: sQuery will only attach a method to the Element/NodeList prototype if it doesn't already exist, which currently using default options is never the case</sup>
+<sup><a name="init-footnote1">[1]</a>: sQuery will only attach a method to the Element/NodeList prototype if it doesn't already exist - this is never the case using the default `Synergy` preset</sup>
 
 ###### Example to Work With BEM Syntax
 
@@ -391,7 +394,11 @@ Certain method names potentially contain the terms `module` or `component`, so i
 
 ##### window.sQuery
 
-> Add `sQuery` to `options.alterMethodName` array (added by default)
+* Add `sQuery` to `options.alterMethodName` array (added by default)
+
+```js
+sQuery.init({ alterMethodName: ['sQuery']});
+```
 
 The safest way to use method names that follow the naming convention defined by `options.preset` (if set to something other than `Synergy`, e.g. `BEM`) is for you to access the renamed method from the global `sQuery` object, passing the [Synergy selector](#query) as the first parameter, and the rest of the normal method's parameters afterwards.
 
@@ -401,7 +408,7 @@ The safest way to use method names that follow the naming convention defined by 
 sQuery('#fizz').getComponent('buzz');
 ```
 
-when using the `BEM` preset with this method would become:
+when using the `BEM` preset this method would become:
 
 ```jsx
 sQuery.getElement('#fizz', 'buzz');
@@ -409,7 +416,11 @@ sQuery.getElement('#fizz', 'buzz');
 
 ##### elementProto/nodeListProto
 
-> Add `elementProto` and/or `nodeListProto` to `options.alterMethodName` array
+* Add `elementProto` and/or `nodeListProto` to `options.alterMethodName` array
+
+```js
+sQuery.init({ alterMethodName: ['elementProto', 'nodeListProto']});
+```
 
 With `elementProto` and/or `nodeListProto` set to `true`, you can alter the method names before they are attached to the respective prototypes, meaning you could now do `getElement` instead of `getComponent`.
 
@@ -417,13 +428,13 @@ With `elementProto` and/or `nodeListProto` set to `true`, you can alter the meth
 document.getElementById('fizz').getComponent('buzz');
 ```
 
-when using the `BEM` preset with this method would become:
+when using the `BEM` preset this method would become:
 
 ```jsx
 document.getElementById('fizz').getElement('buzz');
 ```
 
-> Doing this is dangerous because `Element` already exists in web APIs, meaning properties that would now be things like [`parentElement`](https://developer.mozilla.org/en-US/docs/Web/API/Node/parentElement) won't be added by sQuery
+> Doing this is dangerous because `Element` already exists in web APIs, meaning properties that should now be things like [`parentElement`](https://developer.mozilla.org/en-US/docs/Web/API/Node/parentElement) won't be updated by sQuery
 
 ### DOM Methods
 
