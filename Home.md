@@ -13,7 +13,7 @@
 
 ## Overview
 
-The `sQuery()` function and its methods are used for interacting with DOM elements that follow the [Synergy naming convention](#TODO).
+The `sQuery()` function and its methods are used for interacting with DOM elements that follow the [Synergy naming convention](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#3-naming-convention).
 
 > [Learn how to integrate with React Synergy modules](#TODO)
 
@@ -143,7 +143,6 @@ Resulting in:
 
 If you wanted to achieve the following result:
 
-
 ```html
 <div class="foo fizz-buzz" id="bar">...</div>
 ```
@@ -213,6 +212,12 @@ sQuery(document.getElementById('myModule'), function(element, options) {
 }, defaults, someOtherConfigObject);
 ```
 
+###### Result
+
+```html
+<div id="myModule" style="color: red;">...</div>
+```
+
 ### Defaults
 
 This parameter should be used to pass any default configuration for your module - it will be merged with any custom values passed via the optional [`custom` parameter](#custom) and passed to the [`callback` parameter](#callback).
@@ -266,7 +271,14 @@ function myModule(custom) {
 ```jsx
 myModule({
     someProperty: true
-})
+});
+```
+
+###### Result
+
+```html
+<div class="myModule" style="color: red;">...</div>
+<div class="myModule" style="color: red;">...</div>
 ```
 
 ### Parser
