@@ -111,7 +111,7 @@ Available options:
             <td>Set to alter method names when using a preset different to <code>'Synergy'</code></td>
         </tr>
         <tr>
-            <td><code>options.modifierGlue</code></td>
+            <td><code>modifierGlue</code></td>
             <td><code>String</code></td>
             <td><code>undefined</code></td>
             <td>Overwrite the <code>modifierGule</code> defined by <code>preset</code></td>
@@ -120,7 +120,7 @@ Available options:
             <td><code>componentGlue</code></td>
             <td><code>String</code></td>
             <td><code>undefined</code></td>
-            <td>Overwrite the <code>componentGlue</code> defined by <code>options.preset</code></td>
+            <td>Overwrite the <code>componentGlue</code> defined by <code>preset</code></td>
         </tr>
     </tbody>
 </table>
