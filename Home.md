@@ -61,12 +61,12 @@ sQuery.init();
 
 ### Init Method
 
-* Used for creating/updating `window.Synergy` object with desired configuration
-* Used for attaching [DOM methods](#dom-methods) to Element/NodeList prototype
-
 ```
 sQuery.init(options)
 ```
+
+* Used for creating/updating `window.Synergy` object with desired configuration
+* Used for attaching [DOM methods](#dom-methods) to Element/NodeList prototype
 
 <table class="table">
     <thead>
