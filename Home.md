@@ -15,7 +15,7 @@
 
 The `sQuery()` function and its methods are used for interacting with DOM elements that follow the [Synergy naming convention](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#3-naming-convention).
 
-> [Learn how to integrate with React Synergy modules](#TODO)
+> [Learn how to integrate with React components](#TODO)
 
 ###### Example
 
@@ -68,10 +68,12 @@ sQuery.init(options)
 * Used for creating/updating `window.Synergy` object with desired configuration
 * Used for attaching [DOM methods](#dom-methods) to Element/NodeList prototype
 
+Available options:
+
 <table class="table">
     <thead>
         <tr>
-            <th>Param</th>
+            <th>Option</th>
             <th>Type</th>
             <th>Default</th>
             <th>Info</th>
@@ -79,31 +81,31 @@ sQuery.init(options)
     </thead>
     <tbody>
         <tr>
-            <td><code>options.elementProto</code></td>
+            <td><code>elementProto</code></td>
             <td><code>Boolean</code></td>
             <td><code>true</code></td>
             <td>Attach sQuery methods to the Element prototype <a href="#init-footnote1"><sup>[1]</sup></a></td>
         </tr>
         <tr>
-            <td><code>options.nodeListProto</code></td>
+            <td><code>nodeListProto</code></td>
             <td><code>Boolean</code></td>
             <td><code>true</code></td>
             <td>Attach sQuery methods to the NodeList prototype <a href="#init-footnote1"><sup>[1]</sup></a></td>
         </tr>
         <tr>
-            <td><code>options.preset</code></td>
+            <td><code>preset</code></td>
             <td><code>('Synergy'|'BEM')</code></td>
             <td><code>'Synergy'</code></td>
             <td>Choose a naming convention preset</td>
         </tr>
         <tr>
-            <td><code>options.Synergy</code></td>
+            <td><code>Synergy</code></td>
             <td><code>Boolean</code></td>
             <td><code>true</code></td>
             <td>Update/create <code>window.Synergy</code> object</td>
         </tr>
         <tr>
-            <td><a href="#optionsaltermethodname"><code>options.alterMethodName</code></a></td>
+            <td><a href="#optionsaltermethodname"><code>alterMethodName</code></a></td>
             <td><code>Array</code></td>
             <td><code>['sQuery']</code></td>
             <td>Set to alter method names when using a preset different to <code>'Synergy'</code></td>
@@ -112,10 +114,10 @@ sQuery.init(options)
             <td><code>options.modifierGlue</code></td>
             <td><code>String</code></td>
             <td><code>undefined</code></td>
-            <td>Overwrite the <code>modifierGule</code> defined by <code>options.preset</code></td>
+            <td>Overwrite the <code>modifierGule</code> defined by <code>preset</code></td>
         </tr>
         <tr>
-            <td><code>options.componentGlue</code></td>
+            <td><code>componentGlue</code></td>
             <td><code>String</code></td>
             <td><code>undefined</code></td>
             <td>Overwrite the <code>componentGlue</code> defined by <code>options.preset</code></td>
