@@ -18,11 +18,11 @@ sQuery.init({ preset: 'BEM' });
 window.Synergy = { componentGlue: '__', modifierGlue: '--' };
 ```
 
-#### options.alterMethodName
+## options.alterMethodName
 
 Certain method names potentially contain the terms `module` or `component`, so if using a different preset like `BEM`, you would still have to work with method names like `getComponent`, even though you refer to `components` as `elements`. This property can alter the method names to match that of your preset.
 
-##### window.sQuery
+### window.sQuery
 
 * Add `sQuery` to `options.alterMethodName` array (added by default)
 
@@ -44,7 +44,7 @@ when using the `BEM` preset this method would become:
 sQuery.getElement('#fizz', 'buzz');
 ```
 
-##### elementProto/nodeListProto
+### elementProto/nodeListProto
 
 * Add `elementProto` and/or `nodeListProto` to `options.alterMethodName` array
 
