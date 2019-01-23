@@ -1,5 +1,7 @@
 ## 1. Update Component/Modifier Glue
 
+Pass the relevant options when calling [`sQuery.init()`](https://github.com/One-Nexus/sQuery/wiki#init-method):
+
 ```js
 sQuery.init({ componentGlue: '__', modifierGlue: '--' });
 ```
