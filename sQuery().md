@@ -58,15 +58,15 @@ A Synergy Selector can be one of the following:
 <div class="foo" id="bar">...</div>
 ```
 
-The below queries would all return the above HTML Element ([learn more about the `query` method](#TODO)):
+The below queries would all return the above HTML Element ([learn more about the `DOMNode` method](https://github.com/One-Nexus/sQuery/wiki#domnode)):
 
 ```jsx
-sQuery('foo').query;
-sQuery('.foo').query;
-sQuery(document.getElementById('bar')).query;
-sQuery(document.querySelectorAll('.foo')).query;
-sQuery(['foo']).query;
-sQuery({name: 'foo'}).query;
+sQuery('foo').DOMNode;
+sQuery('.foo').DOMNode;
+sQuery(document.getElementById('bar')).DOMNode;
+sQuery(document.querySelectorAll('.foo')).DOMNode;
+sQuery(['foo']).DOMNode;
+sQuery({name: 'foo'}).DOMNode;
 ```
 
 ###### Overriding Module Name
