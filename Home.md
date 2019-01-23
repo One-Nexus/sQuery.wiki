@@ -58,6 +58,7 @@ sQuery.init();
 
 * [Init Method](#init-method)
 * [DOM Methods](#dom-methods)
+* [Properties](#properties)
 
 ### Init Method
 
@@ -148,3 +149,27 @@ Available options:
 * [.setComponent()](https://github.com/One-Nexus/sQuery/wiki/.setComponent())
 * [.subComponent()](https://github.com/One-Nexus/sQuery/wiki/.subComponent())
 * [.unsetComponent()](https://github.com/One-Nexus/sQuery/wiki/.unsetComponent())
+
+### Properties
+
+* [namespace](#namespace)
+* [DOMNodes](#domnodes)
+* [DOMNode](#domnode)
+
+#### Namespace
+
+```js
+sQuery(query).namespace; // returns namespace of element(s) returned by `query`
+```
+
+#### DOMNodes
+
+```js
+sQuery(query).DOMNodes; // returns elements matched by `query`
+```
+
+#### DOMNode
+
+```js
+sQuery(query).DOMNode; // returns first element matched by `query`
+```
