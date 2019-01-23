@@ -39,7 +39,7 @@ sQuery(query, callback, defaults, custom, parser);
     </tbody>
 </table>
 
-### Query
+## Query
 
 This parameter should be used to determine which HTML Element(s) from the DOM you are interested in. Throughout the Wiki, what you enter as the value for this parameter will be referred to as a _Synergy Selector_.
 
@@ -102,7 +102,7 @@ sQuery(['foo', 'fizz'], function(element) {
 });
 ```
 
-### Callback
+## Callback
 
 This parameter should be used to pass a reference to a function that will be called upon each HTML element matched by the [`query` parameter](#query).
 
@@ -162,7 +162,7 @@ sQuery(document.getElementById('myModule'), function(element, options) {
 <div id="myModule" style="color: red;">...</div>
 ```
 
-### Defaults
+## Defaults
 
 This parameter should be used to pass any default configuration for your module - it will be merged with any custom values passed via the optional [`custom` parameter](#custom) and passed to the [`callback` parameter](#callback).
 
@@ -187,7 +187,7 @@ function myModule(custom) {
 }
 ```
 
-### Custom
+## Custom
 
 This parameter should be used to pass any custom configuration for your module - it will be merged with any default values passed via the [`defaults` parameter](#defaults) and passed to the [`callback` parameter](#callback).
 
@@ -225,7 +225,7 @@ myModule({
 <div class="myModule" style="color: red;">...</div>
 ```
 
-### Parser
+## Parser
 
 This parameter should be used to pass a reference to a function that will be called upon the `options` object to create a new object that will be sent to the `callback` function.
 
