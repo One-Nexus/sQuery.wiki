@@ -1,3 +1,5 @@
+## 1. Update Component/Modifier Glue
+
 ###### Example to Work With BEM Syntax
 
 ```js
@@ -18,7 +20,7 @@ sQuery.init({ preset: 'BEM' });
 window.Synergy = { componentGlue: '__', modifierGlue: '--' };
 ```
 
-## options.alterMethodName
+## 2. Update API
 
 Certain method names potentially contain the terms `module` or `component`, so if using a different preset like `BEM`, you would still have to work with method names like `getComponent`, even though you refer to `components` as `elements`. This property can alter the method names to match that of your preset.
 
