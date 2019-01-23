@@ -61,8 +61,8 @@ sQuery.init();
 
 ### Init Method
 
-```
-sQuery.init({...options})
+```js
+sQuery.init({ ...options })
 ```
 
 * Used for creating/updating `window.Synergy` object with desired configuration
