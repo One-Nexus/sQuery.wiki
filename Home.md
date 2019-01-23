@@ -61,7 +61,8 @@ sQuery.init();
 
 ### Init Method
 
-The One-Nexus tools that work with DOM elements that follow the Synergy naming convention all attempt to share the same configuration by looking for a `window.Synergy` object. This object and the configuration values can be set manually, or by calling the `sQuery.init()` method (if you use other One-Nexus tools, this object may already exist).
+* Used for creating `window.Synergy` object with desired configuration
+* Used for attaching [DOM methods](#dom-methods) to Element/NodeList prototype
 
 ```
 sQuery.init(options)
@@ -96,10 +97,10 @@ sQuery.init(options)
             <td>Choose a naming convention preset</td>
         </tr>
         <tr>
-            <td><code>options.attachToWindow</code></td>
+            <td><code>options.Synergy</code></td>
             <td><code>Boolean</code></td>
             <td><code>true</code></td>
-            <td>Attach <code>sQuery</code> to <code>window</code> object, and update/create <code>window.Synergy</code> object</td>
+            <td>Update/create <code>window.Synergy</code> object</td>
         </tr>
         <tr>
             <td><a href="#optionsaltermethodname"><code>options.alterMethodName</code></a></td>
