@@ -1,7 +1,5 @@
 ## 1. Update Component/Modifier Glue
 
-###### Example to Work With BEM Syntax
-
 ```js
 sQuery.init({ componentGlue: '__', modifierGlue: '--' });
 ```
