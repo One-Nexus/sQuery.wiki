@@ -41,13 +41,13 @@ sQuery('foo').getComponent('bar').addModifier('fizz');
 
 In a world where DOM elements are becoming more structured and modular, querying DOM elements via classes becomes WET, affecting things like readability, scalability and maintainability.
 
-Consider attempting the above using vanilla JS:
+Consider attempting something like the above using vanilla JS:
 
 ```js
-const foos = document.querySelectorAll('.foo');
+const foos = document.getElementsByClassName('foo');
 
 foos.forEach(foo => {
-    const bars = foo.querySelectorAll('.foo_bar');
+    const bars = foo.getElementsByClassName('foo_bar');
 
     bars.forEach(bar => bar.classList.replace('foo_bar', 'foo_bar-fizz');
 });
