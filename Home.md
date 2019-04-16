@@ -37,6 +37,24 @@ sQuery('foo').getComponent('bar').addModifier('fizz');
 </div>
 ```
 
+### Why?
+
+In a world where DOM elements are becoming more structured and modular, querying DOM elements via classes becomes WET, affecting things like readability, scalability and maintainability.
+
+Consider attempting the above using vanilla JS:
+
+```js
+const foos = document.querySelectorAll('.foo');
+
+foos.forEach(foo => {
+    const bars = foo.querySelectorAll('.foo_bar');
+
+    bars.forEach(bar => bar.classList.replace('foo_bar', 'foo_bar-fizz');
+});
+```
+
+...and even then, to account for things like pre-existing [modifiers](#TODO) the above code would need further pieces of logic. These fragments of logic are what make sQuery so useful; by identifying and abstracting these commonly-occurring behaviours into their own API, sQuery allows you to interact with structured DOM elements effortlessly by targeting [modules](#TODO) and [components](#TODO) and adding/removing [modifiers](#TODO) to them.
+
 ## Installation & Setup
 
 ```
