@@ -29,7 +29,7 @@ sQuery(query, callback, defaults, custom, parser);
         <tr>
             <td><a href="#custom"><code>[custom]</code></a></td>
             <td><code>Object</code></td>
-            <td>Custom configuration (will be merged with <code>custom</code> and passed to <code>callback</code>)</td>
+            <td>Custom configuration (will be merged with <code>default</code> and passed to <code>callback</code>)</td>
         </tr>
         <tr>
             <td><a href="#parser"><code>[parser]</code></a></td>
@@ -252,4 +252,28 @@ var options = {
 sQuery('myModule', function(element, options) {
     console.log(options.fizz); // 'BUZZ'
 }, options, someOtherConfigObject, parser); 
+```
+
+## Properties
+
+* [namespace](#namespace)
+* [nodes](#domnodes)
+* [node](#domnode)
+
+#### Namespace
+
+```js
+sQuery(query).namespace; // returns namespace of element(s) returned by `query`
+```
+
+#### Nodes
+
+```js
+sQuery(query).nodes; // returns elements matched by `query`
+```
+
+#### Node
+
+```js
+sQuery(query).node; // returns first element matched by `query`
 ```
