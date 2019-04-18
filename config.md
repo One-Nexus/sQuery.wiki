@@ -1,5 +1,3 @@
-## Config
-
 Each sQuery method requires a configuration object when called. If accessing the sQuery methods as properties returned from an `sQuery()` function call, you do not need to explicitly pass any configuration as they will be passed implicitly. The `config` parameter is always the last parameter of an sQuery method, and typically never has to be manually passed.
 
 __The config argument will be mutated internally (merging with any bound `this` object) to create a new single object, e.g:__
@@ -32,12 +30,13 @@ Naturally, you can utilise both to merge default configuration with custom confi
 sQuery.addModifier.bind(defaultConfig)(...args, customConfig);
 ```
 
+> N.B: This is advanced stuff; with normal usage using the [`sQuery()` function](https://github.com/One-Nexus/sQuery/wiki/sQuery()), you shouldn't need to be passing any config when calling the sQuery methods
+
 ### Properties
 
-* [Namespace](#TODO)
-* [ComponentGlue](#TODO)
-* [ModifierGlue](#TODO)
-* [SubComponent](#TODO)
+* [Namespace](#namespace)
+* [ComponentGlue](#componentgluemodifierglue)
+* [ModifierGlue](#componentgluemodifierglue)
 
 #### Namespace
 
@@ -75,9 +74,9 @@ With the Synergy convention, components and modifiers are 'glued' to modules and
 <div class="button-large" id="demo">Large Button</div>
 ```
 
-It's very unlikely you would ever need to pass a `modifierGlue` value explicitly when using an sQuery API (typically, one project will have one convention, and [the value can be set globally with sQuery.init()](#TODO)).
+It's very unlikely you would ever need to pass a `modifierGlue` value explicitly when using an sQuery API (typically, one project will have one convention, and [the value can be set globally with sQuery.init()](https://github.com/One-Nexus/sQuery/wiki/.init())).
 
-The flexiblity, however, means that you can mix conventions in the same project should you need to, meaning you could achieve something like:
+This flexiblity, however, means that you can mix conventions in the same project should you need to, meaning you could achieve something like:
 
 ```html
 <div class="button-large btn--round" id="demo">Large Button</div>
