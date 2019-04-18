@@ -15,7 +15,7 @@
 
 sQuery is used for interacting with DOM elements that follow the [Synergy naming convention](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#3-naming-convention).
 
-> [Learn how to integrate with React components](#TODO)
+> [Learn how to integrate with React components](https://github.com/One-Nexus/Lucid/wiki/Interactions#adding-an-interaction)
 
 ###### Example
 
@@ -51,7 +51,7 @@ sQuery('foo').getComponents('bar').addModifier('buzz');
 
 ### Why?
 
-In a world where DOM elements are becoming more structured and modular, querying DOM elements via classes becomes WET, affecting things like readability, scalability and maintainability. The Synergy naming convention (as used above) keeps the DOM as clean and DRY as possible by only requiring one class per element, even if that element has modifiers ([learn more](#TODO)).
+In a world where DOM elements are becoming more structured and modular, querying DOM elements via classes becomes WET, affecting things like readability, scalability and maintainability. The Synergy naming convention (as used above) keeps the DOM as clean and DRY as possible by only requiring one class per element, even if that element has modifiers ([learn more](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#3-naming-convention)).
 
 Consider attempting something like the above using vanilla JS:
 
@@ -74,7 +74,7 @@ foos.forEach(foo => {
 });
 ```
 
-Something like this would be a common occurance in projects that use the Synergy naming convention (and indeed any convention that requires you to query DOM elements and manipulate their `classList` property, such as BEM), so by identifying and abstracting these commonly-occurring behaviours into their own API, sQuery allows you to interact with structured DOM elements effortlessly by targeting [modules](#TODO) and [components](#TODO) and adding/removing [modifiers](#TODO) to them, allowing you to achieve the above with that one liner from earlier:
+Something like this would be a common occurance in projects that use the Synergy naming convention (and indeed any convention that requires you to query DOM elements and manipulate their `classList` property, such as BEM), so by identifying and abstracting these commonly-occurring behaviours into their own API, sQuery allows you to interact with structured DOM elements effortlessly by targeting [modules](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#modules) and [components](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#components) and adding/removing [modifiers](https://github.com/One-Nexus/Synergy/wiki/Modules,-Components-and-Modifiers#modifiers) to them, allowing you to achieve the above with that one liner from earlier:
 
 ```js
 sQuery('foo').getComponents('bar').addModifier('buzz');
@@ -92,118 +92,11 @@ import 'sQuery' from '@onenexus/squery';
 sQuery.init(); 
 ```
 
-> See the [`sQuery.init()`](#init) method for advanced setup
+> See the [`sQuery.init()`](https://github.com/One-Nexus/sQuery/wiki/.init()) method for advanced setup
 
 > Using BEM? Checkout the [Working With BEM](https://github.com/One-Nexus/sQuery/wiki/Working-With-BEM) page
 
 ## API
-
-* [Init](#init)
-* [DOM Methods](#dom-methods)
-
-### Init
-
-```js
-sQuery.init({ ...options })
-```
-
-* Used for creating/updating `window.Synergy` object with desired configuration ([learn more](#TODO))
-* Used for attaching [DOM methods](#dom-methods) to Element/NodeList prototype
-
-Available options:
-
-<table class="table">
-    <thead>
-        <tr>
-            <th>Option</th>
-            <th>Type</th>
-            <th>Default</th>
-            <th>Info</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td><code>elementProto</code></td>
-            <td><code>Boolean</code></td>
-            <td><code>true</code></td>
-            <td>Attach sQuery methods to the Element prototype <a href="#init-footnote1"><sup>[1]</sup></a></td>
-        </tr>
-        <tr>
-            <td><code>nodeListProto</code></td>
-            <td><code>Boolean</code></td>
-            <td><code>true</code></td>
-            <td>Attach sQuery methods to the NodeList prototype <a href="#init-footnote1"><sup>[1]</sup></a></td>
-        </tr>
-        <tr>
-            <td><code>preset</code></td>
-            <td><code>('Synergy'|'BEM')</code></td>
-            <td><code>'Synergy'</code></td>
-            <td>Choose a naming convention preset</td>
-        </tr>
-        <tr>
-            <td><code>Synergy</code></td>
-            <td><code>Boolean</code></td>
-            <td><code>true</code></td>
-            <td>Update/create <code>window.Synergy</code> object</td>
-        </tr>
-        <tr>
-            <td><a href="#optionsaltermethodname"><code>alterMethodName</code></a></td>
-            <td><code>Array</code></td>
-            <td><code>['sQuery']</code></td>
-            <td>Set to alter method names when using a preset different to <code>'Synergy'</code></td>
-        </tr>
-        <tr>
-            <td><code>modifierGlue</code></td>
-            <td><code>String</code></td>
-            <td><code>undefined</code></td>
-            <td>Overwrite the <code>modifierGule</code> defined by <code>preset</code></td>
-        </tr>
-        <tr>
-            <td><code>componentGlue</code></td>
-            <td><code>String</code></td>
-            <td><code>undefined</code></td>
-            <td>Overwrite the <code>componentGlue</code> defined by <code>preset</code></td>
-        </tr>
-    </tbody>
-</table>
-
-<sup><a name="init-footnote1">[1]</a>: sQuery will only attach a method to the Element/NodeList prototype if it doesn't already exist - this is never the case using the default `Synergy` preset</sup>
-
-### DOM Methods
-
-DOM methods can be used in the following ways:
-
-###### Return value of `sQuery()` function
-
-* Element(s) retreived via a [Synergy query](#TODO)
-* Automatically passes modifier/component glue
-
-> See the [`sQuery()`](https://github.com/One-Nexus/sQuery/wiki/sQuery()) page for more information
-
-```js
-sQuery(query)[method](...args);
-```
-
-###### Property of sQuery
-
-* Element(s) must be explicitly passed as the first argument
-* Modifier/component glue needs to be passed via the `config` argument of the method
-
-```js
-sQuery[method](node, ...args, config);
-```
-
-###### Via Element/NodeList Prototype
-
-* Requires setting up via the [`sQuery.init()` method](#init)
-* Automatically passes modifier/component glue
-
-```js
-Element[method](...args);
-NodeList[method](...args);
-```
-
-#### Methods
 
 * [.add()](https://github.com/One-Nexus/sQuery/wiki/.addModifier())
 * [.addModifier()](https://github.com/One-Nexus/sQuery/wiki/.addModifier())
@@ -231,3 +124,37 @@ NodeList[method](...args);
 * [.subComponent()](https://github.com/One-Nexus/sQuery/wiki/.subComponent())
 * [.subComponents()](https://github.com/One-Nexus/sQuery/wiki/.subComponent())
 * [.unsetComponent()](https://github.com/One-Nexus/sQuery/wiki/.unsetComponent())
+
+### Usage
+
+The above APIs can be used in the following ways:
+
+###### Return value of `sQuery()` function
+
+* Element(s) retreived via a [Synergy query](https://github.com/One-Nexus/sQuery/wiki/sQuery()#query)
+* Config automatically deteced from global `Synergy` object
+
+> See the [`sQuery()`](https://github.com/One-Nexus/sQuery/wiki/sQuery()) page for more information
+
+```js
+sQuery(query)[method](...args);
+```
+
+###### Property of sQuery
+
+* Element(s) must be explicitly passed as the first argument
+* Config must be explicitly passed via the `config` argument
+
+```js
+sQuery[method](node, ...args, config);
+```
+
+###### Via Element/NodeList Prototype
+
+* Requires setting up via the [`sQuery.init()` method](#init)
+* Automatically passes modifier/component glue
+
+```js
+Element[method](...args);
+NodeList[method](...args);
+```

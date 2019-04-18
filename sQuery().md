@@ -41,16 +41,16 @@ sQuery(query, callback, defaults, custom, parser);
 
 ## Query
 
-This parameter should be used to determine which HTML Element(s) from the DOM you are interested in. Throughout the Wiki, what you enter as the value for this parameter will be referred to as a _Synergy Selector_.
+This parameter should be used to determine which HTML Element(s) from the DOM you are interested in. Throughout the Wiki, what you enter as the value for this parameter will be referred to as a _Synergy Query_.
 
-A Synergy Selector can be one of the following:
+A Synergy Query can be one of the following:
 
-* A string matching the name of a module - all elements that match the module name will be returned ([learn how an element's module name is determined](#TODO))
+* A string matching the name of a module - all elements that match the module name will be returned
 * A string representing a selector that will be passed to a `document.querySelectorAll` call
 * An HTML Element - only this element will be returned
 * A NodeList - all element nodes in the list will be returned
 * An array where the first value will be the `query`
-* An object which contains a `name` key to be treated as the module name - all elements that match the module name will be returned ([learn how an element's module name is determined](#TODO))
+* An object which contains a `name` key to be treated as the module name - all elements that match the module name will be returned
 
 ###### Examples
 
@@ -93,7 +93,7 @@ If you wanted to achieve the following result:
 
 ...you can override the module name like so:
 
-* target the element by passing an array with the first value as the [Synergy Selector query](#query)
+* target the element by passing an array with the first value as the [Synergy Query](#query)
 * choose a new module name by passing it as the second value in the array
 
 ```jsx

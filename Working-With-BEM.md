@@ -32,7 +32,7 @@ Certain method names potentially contain the terms `module` or `component`, so i
 sQuery.init({ alterMethodName: ['sQuery']});
 ```
 
-The safest way to use method names that follow the naming convention defined by `options.preset` (if set to something other than `Synergy`, e.g. `BEM`) is for you to access the renamed method from the global `sQuery` object, passing the [Synergy selector](#query) as the first parameter, and the rest of the normal method's parameters afterwards.
+The safest way to use method names that follow the naming convention defined by `options.preset` (if set to something other than `Synergy`, e.g. `BEM`) is for you to access the renamed method from the global `sQuery` object, passing the [Synergy Query](#query) as the first parameter, and the rest of the normal method's parameters afterwards.
 
 ###### Before
 
