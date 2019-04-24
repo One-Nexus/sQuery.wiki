@@ -3,7 +3,11 @@
 Pass the relevant options when calling [`sQuery.init()`](https://github.com/One-Nexus/sQuery/wiki#init-method):
 
 ```js
-sQuery.init({ componentGlue: '__', modifierGlue: '--' });
+sQuery.init({ 
+    componentGlue: '__', 
+    modifierGlue: '--', 
+    singleClass: false 
+});
 ```
 
 ###### Or
@@ -12,27 +16,35 @@ sQuery.init({ componentGlue: '__', modifierGlue: '--' });
 sQuery.init({ preset: 'BEM' });
 ```
 
-###### Equivalent To
-
-> Assuming `window.Synergy` did not previously exist
+Doing so will update/create a global window.Synergy object which allows other Synergy tools to share the same configuration ([Learn more](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#7-synergy-contract) about this convention), similar to manually doing something like:
 
 ```js
-window.Synergy = { componentGlue: '__', modifierGlue: '--' };
+window.Synergy = { 
+    ...(window.Synergy || {}),
+
+    componentGlue: '__', 
+    modifierGlue: '--' , 
+    singleClass: false 
+};
 ```
+
+> Setting `singleClass` to `false` ensures that sQuery will add new classes when applying modifiers, rather than chaining modifiers to the same class
 
 ## 2. Update API
 
-Certain method names potentially contain the terms `module` or `component`, so if using a different preset like `BEM`, you would still have to work with method names like `getComponent`, even though you refer to `components` as `elements`. This property can alter the method names to match that of your preset.
+Certain API method names contain the terms `module` or `component`, so if using a different preset like `BEM`, you would still have to work with method names like `getComponent`, even though you refer to `components` as `elements` (so you would ideally prefer to use `getElement`). This property can alter the method names to match that of your preset.
 
-### Update Global sQuery Object
+### Update sQuery API
 
-* Add `sQuery` to `options.alterMethodName` array (added by default)
+* Add `sQuery` to `options.alterMethodName` array
+
+> This is added by default, so your API will automatically be updated when using a specified preset such as BEM
 
 ```js
-sQuery.init({ alterMethodName: ['sQuery']});
+sQuery.init({ 
+    alterMethodName: ['sQuery']
+});
 ```
-
-The safest way to use method names that follow the naming convention defined by `options.preset` (if set to something other than `Synergy`, e.g. `BEM`) is for you to access the renamed method from the global `sQuery` object, passing the [Synergy Query](#query) as the first parameter, and the rest of the normal method's parameters afterwards.
 
 ###### Before
 
@@ -43,7 +55,7 @@ sQuery('#fizz').getComponent('buzz');
 ###### After
 
 ```jsx
-sQuery.getElement('#fizz', 'buzz');
+sQuery('#fizz').getElement('buzz');
 ```
 
 ### Update Element/NodeList Prototypes
@@ -51,10 +63,12 @@ sQuery.getElement('#fizz', 'buzz');
 * Add `elementProto` and/or `nodeListProto` to `options.alterMethodName` array
 
 ```js
-sQuery.init({ alterMethodName: ['elementProto', 'nodeListProto']});
+sQuery.init({ 
+    alterMethodName: ['elementProto', 'nodeListProto']
+});
 ```
 
-With `elementProto` and/or `nodeListProto` set to `true`, you can alter the method names before they are attached to the respective prototypes, meaning you could now do `getElement` instead of `getComponent`.
+With `elementProto` and/or `nodeListProto` set to `true`, you can alter the method names before they are attached to the respective prototypes, meaning you could now do `Element.prototype.getElement` instead of `Element.prototype.getComponent`.
 
 ```jsx
 document.getElementById('fizz').getComponent('buzz');
@@ -66,4 +80,4 @@ when using the `BEM` preset this method would become:
 document.getElementById('fizz').getElement('buzz');
 ```
 
-> Doing this is dangerous because `Element` already exists in web APIs, meaning properties that should now be things like [`parentElement`](https://developer.mozilla.org/en-US/docs/Web/API/Node/parentElement) won't be affected by sQuery as expected
+> Doing this is dangerous because `Element` already exists in web APIs - as sQuery will not overwrite existant properties on the prototype, you risk the sQuery API not working properly if certain names ever clash in the future
