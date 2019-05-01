@@ -140,6 +140,7 @@ sQuery.init();
 * [.setComponent()](https://github.com/One-Nexus/sQuery/wiki/.setComponent())
 * [.subComponent()](https://github.com/One-Nexus/sQuery/wiki/.subComponent())
 * [.subComponents()](https://github.com/One-Nexus/sQuery/wiki/.subComponent())
+* [.toggleModifier()](https://github.com/One-Nexus/sQuery/wiki/.toggleModifier())
 * [.unsetComponent()](https://github.com/One-Nexus/sQuery/wiki/.unsetComponent())
 
 ### Usage
