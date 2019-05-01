@@ -66,7 +66,7 @@ sQuery('#fizz').getElement('buzz');
 sQuery.getElement(document.getElementByID('fizz'), 'buzz');
 ```
 
-### Update Element/NodeList Prototypes
+### Update Element/NodeList Prototypes (optional)
 
 * Add `elementProto` and/or `nodeListProto` to `options.alterMethodName` array
 

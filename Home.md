@@ -2,7 +2,7 @@
 [![Build Status](https://travis-ci.com/One-Nexus/sQuery.svg?branch=master)](https://travis-ci.com/One-Nexus/sQuery)
 [![codecov](https://codecov.io/gh/One-Nexus/sQuery/branch/master/graph/badge.svg)](https://codecov.io/gh/One-Nexus/sQuery)
 
-> Interact with DOM elements that follow the Synergy naming convention
+> Interact with Synergy modules/BEM DOM elements
 
 <img height="56px" src="http://www.onenexus.io/squery/images/squery-logo.png?v=2" />
 
