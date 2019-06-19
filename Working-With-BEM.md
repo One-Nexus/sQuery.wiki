@@ -1,4 +1,4 @@
-In BEM, what Synergy refers to as a Module is known as a "Block", and what's referred to as a Component in Synergy is referred to as an "Element" in BEM.
+By default, sQuery uses the [Synergy naming convention](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#3-naming-convention). In BEM, what Synergy refers to as a Module is known as a "Block", and what's referred to as a Component in Synergy is referred to as an "Element" in BEM.
 
 To use sQuery on projects that use BEM, call the `sQuery.init()` method and set the preset to `BEM`:
 
