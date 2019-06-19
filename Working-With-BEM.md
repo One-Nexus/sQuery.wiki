@@ -1,91 +1,61 @@
-## 1. Update Synergy/sQuery Parameters
+In BEM, what Synergy refers to as a Module is known as a "Block", and what's referred to as a Component in Synergy is referred to as an "Element" in BEM.
 
-Pass the relevant options when calling [`sQuery.init()`](https://github.com/One-Nexus/sQuery/wiki#init-method):
-
-```js
-sQuery.init({ 
-    componentGlue: '__', 
-    modifierGlue: '--', 
-    multipleClasses: true 
-});
-```
-
-###### Or
+To use sQuery on projects that use BEM, call the `sQuery.init()` method and set the preset to `BEM`:
 
 ```js
 sQuery.init({ preset: 'BEM' });
 ```
 
-Doing so will update/create a global window.Synergy object which allows other Synergy tools to share the same configuration ([Learn more](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#7-synergy-contract) about this convention), similar to manually doing something like:
+This sets the following [options](https://github.com/One-Nexus/sQuery/wiki/.init()) which can still be overridden in the above `sQuery.init` call:
 
 ```js
-window.Synergy = { 
-    ...(window.Synergy || {}),
-
-    componentGlue: '__', 
-    modifierGlue: '--' , 
-    multipleClasses: false 
-};
+componentGlue: '__',
+modifierGlue: '--',
+multipleClasses: true,
+elementProto: false,
+nodeListProto: false
 ```
 
-> Setting `multipleClasses` to `true` ensures that sQuery will add new classes when applying modifiers, rather than chaining modifiers to the same class
-
-## 2. Update API
-
-Certain API method names contain the terms `module` or `component`, so if using a different preset like `BEM`, you would still have to work with method names like `getComponent`, even though you refer to `components` as `elements` (so you would ideally prefer to use `getElement`). This property can alter the method names to match that of your preset.
-
-### Update sQuery API
-
-* Add `sQuery` to `options.alterMethodName` array
-
-> This is added by default, so your API will automatically be updated when using a specified preset such as BEM
+Setting the BEM preset will also rename the methods returned from [calling sQuery as a function](https://github.com/One-Nexus/sQuery/wiki/sQuery()), meaning what was previously:
 
 ```js
-sQuery.init({ 
-    // to reiterate, doing this would be superfluous
-    // as it's done by default
-    alterMethodName: ['sQuery']
-});
+sQuery(selector).getComponents('foo');
+sQuery(selector).getModules('bar');
 ```
 
-###### Before
+...would now be:
 
-```jsx
-sQuery('#fizz').getComponent('buzz');
-
-// or...
-sQuery.getComponent(document.getElementByID('fizz'), 'buzz');
+```js
+sQuery(selector).getElements('foo');
+sQuery(selector).getBlocks('bar');
 ```
 
-###### After
+When accessing the method names directly from the `sQuery` object, the method names will remain unchanged:
 
-```jsx
-sQuery('#fizz').getElement('buzz');
-
-// or...
-sQuery.getElement(document.getElementByID('fizz'), 'buzz');
+```js
+// WON'T WORK!
+sQuery.getElements(...args);
+// WILL WORK!
+sQuery.getComponents(...args);
 ```
 
-### Update Element/NodeList Prototypes (optional)
+### No Default Element/NodeList Prototype Modifications
 
-* Add `elementProto` and/or `nodeListProto` to `options.alterMethodName` array
+Normally, with `Synergy` as the preset instead of `BEM`, sQuery methods are attached to the [Element](https://developer.mozilla.org/en-US/docs/Web/API/Element) and [NodeList](https://developer.mozilla.org/en-US/docs/Web/API/NodeList) prototype, allowing users to do things like:
+
+```js
+document.querySelectorAll('.foo').getComponents('bar');
+```
+
+This is generally quite safe because WEB APIs do not use `Component` as a key word. When using BEM, there is a clash of names because `Element` exists in both BEM and WEB APIs. Whilst there wouldn't strictly be any name clashes given the name of existing WEB APIs and existing sQuery APIs, the prospect of future (and even current) clashes is too great to warrant setting this feature when using the BEM preset.
+
+If you still want to use this feature, you can do it like so:
 
 ```js
 sQuery.init({ 
-    alterMethodName: ['elementProto', 'nodeListProto']
+    preset: 'BEM',
+    // THIS IS NOT RECOMMENDED! READ ABOVE!
+    elementProto: true,
+    nodeListProto: true
 });
 ```
-
-With `elementProto` and/or `nodeListProto` set to `true` when calling [`sQuery.init`](https://github.com/One-Nexus/sQuery/wiki/.init()), you can alter the method names before they are attached to the respective prototypes, meaning you could now do `Element.prototype.getElement` instead of `Element.prototype.getComponent`.
-
-```jsx
-document.getElementById('fizz').getComponent('buzz');
-```
-
-when using the `BEM` preset this method would become:
-
-```jsx
-document.getElementById('fizz').getElement('buzz');
-```
-
-> Doing this is dangerous because `Element` already exists in web APIs - as sQuery will not overwrite existant properties on the prototype, you risk the sQuery API not working properly if certain names ever clash in the future (as it stands there are currently no clashes)
